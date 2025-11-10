@@ -1,11 +1,934 @@
----
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio de Kimberly Barre</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 🎀 Reset y fuentes */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
----
+        :root {
+            --primary: #ff8fa3;
+            --secondary: #ffb6c1;
+            --accent: #ffc8a2;
+            --light: #fff5f7;
+            --dark: #333;
+            --transition: all 0.3s ease;
+        }
 
-<Layout>
-	<Welcome />
-</Layout>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff5f7, #fceee6);
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            text-align: center;
+            padding: 4rem 1rem;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><path d="M30,30 Q50,10 70,30 T90,50 T70,70 T50,90 T30,70 T10,50 T30,30 Z" fill="white"/></svg>');
+            background-size: 80px;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0); }
+            100% { transform: translateY(-80px) translateX(-80px); }
+        }
+
+        .profile-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .profile-photo:hover {
+            transform: scale(1.05);
+        }
+
+        .photo-placeholder {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffd6e0, #ffe0c8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 5px solid white;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            font-size: 3rem;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-placeholder::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            transition: var(--transition);
+        }
+
+        .photo-placeholder:hover::before {
+            animation: shine 1.5s;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .photo-placeholder:hover {
+            transform: scale(1.05);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        nav {
+            text-align: center;
+            margin-top: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: var(--transition);
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: var(--transition);
+        }
+
+        nav a:hover::before {
+            left: 100%;
+        }
+
+        nav a:hover {
+            color: #ffe6ec;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        section {
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 2.5rem;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 182, 193, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+        }
+
+        section h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 15px;
+            font-size: 2.2rem;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .skills, .goals {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.8rem;
+            text-align: center;
+        }
+
+        .skill, .goal {
+            padding: 2rem 1.5rem;
+            border-radius: 20px;
+            background: #fff9f9;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(255, 182, 193, 0.2);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .skill::before, .goal::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .skill:hover::before, .goal:hover::before {
+            left: 100%;
+        }
+
+        .skill:hover, .goal:hover {
+            background: #ffe6ec;
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Nueva sección de proyectos */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: #fff9f9;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 182, 193, 0.2);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .project-image {
+            height: 180px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-title {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .project-tag {
+            background: rgba(255, 143, 163, 0.1);
+            color: var(--primary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .project-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .project-link:hover {
+            color: var(--accent);
+        }
+
+        /* Sección de progreso de metas */
+        .goal-progress {
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            margin-top: 1rem;
+            overflow: hidden;
+        }
+
+        .goal-progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+            border-radius: 4px;
+            width: 0;
+            transition: width 1.5s ease;
+        }
+
+        .goal-timeline {
+            display: flex;
+            align-items: center;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .goal-timeline i {
+            margin-right: 0.5rem;
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 2rem;
+        }
+
+        .social-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff5f7;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(0);
+            transition: var(--transition);
+            border-radius: 50%;
+        }
+
+        .social-icon:hover::before {
+            transform: scale(1);
+        }
+
+        .social-icon:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .social-icon svg {
+            width: 26px;
+            height: 26px;
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+        }
+
+        .social-icon:hover svg {
+            transform: scale(1.2);
+        }
+
+        .linkedin {
+            color: #0077b5;
+        }
+
+        .linkedin:hover {
+            background: #0077b5;
+            color: white;
+            border-color: #0077b5;
+        }
+
+        .github {
+            color: #333;
+        }
+
+        .github:hover {
+            background: #333;
+            color: white;
+            border-color: #333;
+        }
+
+        .instagram {
+            color: #e4405f;
+        }
+
+        .instagram:hover {
+            background: #e4405f;
+            color: white;
+            border-color: #e4405f;
+        }
+
+        .twitter {
+            color: #1da1f2;
+        }
+
+        .twitter:hover {
+            background: #1da1f2;
+            color: white;
+            border-color: #1da1f2;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin: 3rem 0 1rem 0;
+        }
+
+        .portfolio-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portfolio-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: var(--transition);
+        }
+
+        .portfolio-btn:hover::before {
+            left: 100%;
+        }
+
+        .portfolio-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            background: linear-gradient(135deg, #764ba2, #667eea);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem;
+            background: #fff0f5;
+            border-top: 2px solid #ffd6d6;
+            color: #666;
+            margin-top: 3rem;
+        }
+
+        /* ✨ Animación suave al hacer scroll */
+        .hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s ease;
+        }
+
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mejoras visuales adicionales */
+        .skill, .goal {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        section p {
+            font-size: 1.1rem;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        /* Botón de tema oscuro */
+        .theme-toggle {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            background: rgba(255, 255, 255, 0.2);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        /* Modo oscuro */
+        body.dark-mode {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: #f8f9fa;
+        }
+
+        body.dark-mode header {
+            background: linear-gradient(135deg, #8b5e83, #6a457a);
+        }
+
+        body.dark-mode section {
+            background: #495057;
+            color: #f8f9fa;
+        }
+
+        body.dark-mode .skill,
+        body.dark-mode .goal,
+        body.dark-mode .project-card {
+            background: #5a6268;
+            color: #f8f9fa;
+        }
+
+        body.dark-mode footer {
+            background: #343a40;
+            color: #dee2e6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5rem;
+            }
+            
+            header p {
+                font-size: 1.1rem;
+            }
+            
+            .profile-photo, .photo-placeholder {
+                width: 160px;
+                height: 160px;
+            }
+            
+            section {
+                padding: 2rem 1.5rem;
+                margin: 2rem 1rem;
+            }
+            
+            nav a {
+                display: inline-block;
+                margin: 8px;
+                padding: 8px 16px;
+                font-size: 0.9rem;
+            }
+            
+            .social-links {
+                gap: 20px;
+            }
+            
+            .social-icon {
+                width: 50px;
+                height: 50px;
+            }
+            
+            section h2 {
+                font-size: 1.8rem;
+            }
+            
+            .portfolio-btn {
+                padding: 12px 24px;
+                font-size: 1rem;
+            }
+
+            .theme-toggle {
+                top: 1rem;
+                right: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .skills, .goals, .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            
+            header {
+                padding: 3rem 1rem;
+            }
+            
+            header h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="theme-toggle" id="themeToggle">
+        <i class="fas fa-moon"></i>
+    </div>
+
+    <header>
+        <div class="profile-container">
+            <div class="photo-placeholder" id="profileImage">
+                  <img
+        src="/448438914_2129237927451742_1777239592415262243_n.jpg"
+        alt="Foto de María Mera"
+        class="profile-image"
+    >
+            </div>
+            <div>
+                <h1>🌸 Kimberly Barre</h1>
+                <p>Estudiante apasionada por el diseño y la tecnología</p>
+            </div>
+        </div>
+        <nav>
+            <a href="#sobre-mi">Sobre mí</a>
+            <a href="#habilidades">Habilidades</a>
+            <a href="#proyectos">Proyectos</a>
+            <a href="#metas">Metas</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="sobre-mi" class="hidden">
+            <h2>Sobre mí</h2>
+            <p>
+                ¡Hola! Soy Kimberly Barre, una joven creativa y entusiasta del diseño,
+                la innovación y la programación. Me gusta crear cosas hermosas que también
+                funcionen bien, y busco siempre aprender algo nuevo.
+            </p>
+            <p style="margin-top: 1.5rem;">
+                Mi pasión por la tecnología comenzó cuando descubrí cómo el diseño y el código
+                pueden trabajar juntos para crear experiencias digitales increíbles. Siempre
+                busco oportunidades para crecer y desarrollar mis habilidades.
+            </p>
+        </section>
+
+        <section id="habilidades" class="hidden">
+            <h2>Mis Habilidades</h2>
+            <div class="skills">
+                <div class="skill" data-skill="85">
+                    <i class="fas fa-palette" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                    <h3>Diseño gráfico</h3>
+                    <p>Creación de identidades visuales y materiales gráficos</p>
+                    <div class="skill-level">
+                        <div class="goal-progress-bar" data-level="85"></div>
+                    </div>
+                </div>
+                <div class="skill" data-skill="75">
+                    <i class="fas fa-code" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                    <h3>HTML, CSS, JavaScript</h3>
+                    <p>Desarrollo frontend y creación de sitios web interactivos</p>
+                    <div class="skill-level">
+                        <div class="goal-progress-bar" data-level="75"></div>
+                    </div>
+                </div>
+                <div class="skill" data-skill="90">
+                    <i class="fas fa-video" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                    <h3>Edición multimedia</h3>
+                    <p>Edición de video, audio y creación de contenido visual</p>
+                    <div class="skill-level">
+                        <div class="goal-progress-bar" data-level="90"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="proyectos" class="hidden">
+            <h2>Mis Proyectos</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Portafolio Creativo</h3>
+                        <p>Diseño y desarrollo de un portafolio personal para mostrar trabajos creativos.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">HTML/CSS</span>
+                            <span class="project-tag">JavaScript</span>
+                            <span class="project-tag">Diseño UI/UX</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Demo</a>
+                            <a href="#" class="project-link"><i class="fab fa-github"></i> Código</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">Tienda Online</h3>
+                        <p>Prototipo de e-commerce con diseño centrado en el usuario.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Figma</span>
+                            <span class="project-tag">UI Design</span>
+                            <span class="project-tag">Prototipo</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Demo</a>
+                            <a href="#" class="project-link"><i class="fab fa-figma"></i> Diseño</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3 class="project-title">App Móvil</h3>
+                        <p>Diseño de interfaz para aplicación de bienestar y mindfulness.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">App Design</span>
+                            <span class="project-tag">UX Research</span>
+                            <span class="project-tag">Prototipo</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Demo</a>
+                            <a href="#" class="project-link"><i class="fab fa-figma"></i> Diseño</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="metas" class="hidden">
+            <h2>Metas Personales</h2>
+            <div class="goals">
+                <div class="goal" data-progress="60">
+                    <i class="fas fa-rocket" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                    <h3>Crear mi portafolio profesional</h3>
+                    <p>Desarrollar un portafolio completo que muestre mis habilidades y proyectos.</p>
+                    <div class="goal-progress">
+                        <div class="goal-progress-bar" data-level="60"></div>
+                    </div>
+                    <div class="goal-timeline">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Meta para 2024</span>
+                    </div>
+                </div>
+                <div class="goal" data-progress="30">
+                    <i class="fas fa-graduation-cap" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                    <h3>Graduarme como ingeniera</h3>
+                    <p>Completar mis estudios en ingeniería de software con honores.</p>
+                    <div class="goal-progress">
+                        <div class="goal-progress-bar" data-level="30"></div>
+                    </div>
+                    <div class="goal-timeline">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Meta para 2026</span>
+                    </div>
+                </div>
+                <div class="goal" data-progress="20">
+                    <i class="fas fa-globe" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                    <h3>Trabajar en proyectos internacionales</h3>
+                    <p>Colaborar en proyectos con impacto global y equipos multiculturales.</p>
+                    <div class="goal-progress">
+                        <div class="goal-progress-bar" data-level="20"></div>
+                    </div>
+                    <div class="goal-timeline">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Meta para 2025</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="hidden">
+            <h2>Contáctame</h2>
+            <p style="text-align: center; margin-bottom: 2rem;">
+                💌 Puedes escribirme a:
+                <a href="mailto:kimberlybarre@example.com" style="color: var(--primary); font-weight: 600;">kimberlybarre@example.com</a>
+            </p>
+            <div class="social-links">
+                <a href="#" class="social-icon linkedin" title="LinkedIn">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="#" class="social-icon github" title="GitHub">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="#" class="social-icon instagram" title="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="social-icon twitter" title="Twitter">
+                    <i class="fab fa-twitter"></i>
+                </a>
+            </div>
+            
+            <div class="btn-container">
+                <a href="/index2" class="portfolio-btn">
+                    <i class="fas fa-user-friends"></i> Portafolio de María Mera
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 Kimberly Barre | Creado con 💕 y Astro</p>
+    </footer>
+
+    <script>
+        // ✨ Efecto de aparición al hacer scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                    
+                    // Animar barras de progreso
+                    if (entry.target.classList.contains('skill') || entry.target.classList.contains('goal')) {
+                        const progress = entry.target.getAttribute('data-skill') || entry.target.getAttribute('data-progress');
+                        const progressBar = entry.target.querySelector('.goal-progress-bar');
+                        setTimeout(() => {
+                            progressBar.style.width = `${progress}%`;
+                        }, 300);
+                    }
+                }
+            });
+        });
+
+        document.querySelectorAll('.hidden, .skill, .goal').forEach((el) => observer.observe(el));
+        
+        // Suavizar el desplazamiento al hacer clic en los enlaces del menú
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 20,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Cambio de tema
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        themeToggle.addEventListener('click', function() {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+        });
+
+        // Cambiar imagen de perfil
+        document.getElementById('profileImage').addEventListener('click', function() {
+            const emojis = ['🌸', '🌺', '🌷', '💮', '🏵️', '💐', '🌼', '🌻'];
+            const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+            this.innerHTML = randomEmoji;
+        });
+    </script>
+</body>
+</html>
